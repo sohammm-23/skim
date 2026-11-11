@@ -4,6 +4,7 @@ Usage:
   python skim.py                     # interactive walkthrough
   python skim.py "<yt link|file>"    # straight to it, defaults on
   python skim.py <src> --no-images --export html,obsidian
+  python skim.py share               # publish latest notes -> public URL
   python skim.py chat                # Q&A against the latest notes
 """
 import argparse
@@ -482,10 +483,35 @@ def interactive(args):
     return args
 
 
+def share(argv=None):
+    argv = argv or []
+    from src.export import share as sh
+    blank(); say("share")
+    src = argv[0] if argv else None
+    try:
+        html = sh.find_latest_html(job_id=src)
+    except FileNotFoundError as e:
+        say(str(e)); blank(); return
+    vid = os.path.basename(os.path.dirname(os.path.dirname(html)))
+    say(vid, dim=True)
+    with_spinner("publish", lambda: sh.publish(html, vid))
+    url = sh.pages_base_from_remote(sh.get_origin_url()) + f"/{vid}.html"
+    if sh.is_live(url):
+        stage("live", url)
+        _wb.open(url)
+    else:
+        stage("url", url)
+        say("if it 404s: enable Pages once — repo Settings → Pages → "
+            "Source: gh-pages", dim=True)
+    blank()
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "chat":
         restore_tty(); chat(); return
+    if argv and argv[0] == "share":
+        restore_tty(); share(argv[1:]); return
     restore_tty()
     args, _ = parse_args(argv)
     args = interactive(args)

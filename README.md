@@ -47,6 +47,7 @@ that is everything — deps, ffmpeg, tesseract, venv, and it asks for your free
 .venv/bin/python skim.py "<link>" --export html,pdf,obsidian
 .venv/bin/python skim.py "<link>" --no-images  # skip diagrams (faster)
 .venv/bin/python skim.py chat                # Q&A over your latest notes
+.venv/bin/python skim.py share               # publish latest notes → public URL
 ```
 
 re-running the same video is instant — transcript, diagrams, and notes are

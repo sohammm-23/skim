@@ -116,7 +116,7 @@ Input: video file path. Runs **in parallel** with transcription (wired in Phase 
   - **live progress in `fetch` spinner**: `fetch ····· audio 34/56MB · video 102MB` via yt-dlp progress hooks (raise-proof callbacks)
   - Tests +9 (parallel orchestration incl. ordered-failure semantics, progress formatting incl. raise-tolerance, ladder thresholds — real function tested) → **66 tests green**
 
-## Final state: 57 tests passing + opt-in live suite green; all 7 phases done
+## Final state: 96 tests passing + opt-in live suite green; all 7 phases done; product renamed to **skim** (`skim.py`), repo history rewritten to a single clean commit authored by sohammm-23 (original upstream author removed from contributors per user request — code lineage preserved in this file)
 
 ## Token-efficiency rules (build + runtime)
 Build:
