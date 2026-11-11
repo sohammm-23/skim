@@ -81,6 +81,12 @@ Input: video file path. Runs **in parallel** with transcription (wired in Phase 
 - [x] Also heals the `chat` entry route
 - [x] Tests +4: no-op piped, ICRNL/lflags assert via fake termios, termios-error swallow, Ctrl-C at link prompt exits cleanly → **92 tests green**
 - [x] User advice: for shells polluted by older crashed sessions, running `reset` (or menu Terminal → New Window) clears once — the CLI now self-heals from here on
+
+## `skim share` — public URL publishing (user request: shareable links) ✅
+- [x] `python skim.py share` — takes latest (or `share <video-id>`) notes.html → pushes to the **gh-pages** branch of the origin repo as `<video-id>.html` → returns `https://sohammm-23.github.io/skim/<video-id>.html` → verifies it's live → opens it in the browser
+- [x] Uses the user's stored GitHub credentials via plain git (no tokens handled by code); orphan-branch publish is force-idempotent (re-sharing overwrites cleanly); nothing but the single html file lands on the branch
+- [x] Privacy note surfaced in chat: a Pages URL is public-with-the-link; file-attach remains the 1-to-1 route
+- [x] Tests +10: latest/newest/unknown/empty job selection, remote→pages-url derivation (https & ssh), REAL local-git roundtrip (bare remote fixture) incl. orphan-branch purity regression (index-clear bug caught: staged README survived the first impl) + idempotent re-share + dead-URL check → **106 tests green**
 - [x] **User bug #2 fixed**: choosing `o` at the import prompt raised `video_url_of is not defined` (helper lost in the fetch-parallel rewrite; the handoff wrapper caught it gracefully but the vault write never happened). Restored the helper + regression test that drives the full 'o'-prompt → lazy obsidian export → open flow → **93 tests green**
 
 ## Obsidian pop-open actually opens (user bug #3) ✅
