@@ -1,0 +1,12 @@
+.env
+.vscode
+logs/
+data/
+static/
+frontend
+__pycache__/
+*.pyc
+.venv/
+venv/
+.agents/
+skills-lock.json
