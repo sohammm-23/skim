@@ -8,17 +8,16 @@ distributes it.)*
 ---
 
 Two weeks ago, I cloned an open-source "video summarizer" project — and hit a wall
-so funny I had to laugh.
+so funny I had to laugh: hardcoded Windows paths on my Mac, a requirements file
+missing half its libraries, and an AI model that doesn't even exist anymore.
 
-Hardcoded Windows paths (on my Mac). A requirements file missing half the libraries.
-An AI model that no longer exists on the provider's servers. And when it crashed, the
-error handler swallowed the real error and gave me nothing.
+So I looked around for something better. The SaaS options were subscription walls
+with paragraph-length summaries. The other open-source ones were demos wearing a
+README.
 
-It "worked on someone's machine." It just wasn't mine.
-
-I could have forked and patched. But the deeper problem wasn't the bugs — it was
-the design. A transcript dumped into one "summarize this" prompt, a PDF with the
-same five bullets every time. That's not note-taking. That's compression.
+The deeper problem wasn't the bugs anyway — it was the design. A transcript dumped
+into one "summarize this" prompt, a PDF with the same five bullets every time.
+That's not note-taking. That's compression.
 
 So I rebuilt it from scratch. I call it Skim.
 
