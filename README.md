@@ -6,6 +6,8 @@ with the **diagrams actually shown in the video**, highlighted key terms, timest
 links back into the video, and one-click export to **Obsidian, Notion, PDF, or a
 shareable web page**.
 
+![skim architecture](marketing/architecture.png)
+
 ▶ **[See a real output — notes generated from a 31-minute backend-engineering lecture](https://sohammm-23.github.io/skim/0Rwb4Xmlcwc.html)**
 
 No cloud processing of your content, no subscription. Speech-to-text runs on
