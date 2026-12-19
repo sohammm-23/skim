@@ -44,11 +44,15 @@ def prepare_audio(audio_path):
     if os.path.getsize(compressed) <= MAX_UPLOAD_BYTES:
         return [compressed]
 
-    # too large -> split into 10-minute segments (stream copy)
+    # too large -> split into 10-minute segments (stream copy).
+    # -reset_timestamps makes each chunk start at 0; without it Ogg chunks keep
+    # the source timestamps and ffprobe reports their end time as duration,
+    # which corrupts the per-chunk offsets in transcriber.transcribe().
     out_pattern = os.path.join(CHUNKS_DIR, f"{base}_%03d.opus")
     subprocess.run(
         [ffmpeg, "-y", "-i", compressed, "-f", "segment",
-         "-segment_time", str(SEGMENT_SECONDS), "-c", "copy", out_pattern],
+         "-segment_time", str(SEGMENT_SECONDS), "-reset_timestamps", "1",
+         "-c", "copy", out_pattern],
         check=True, capture_output=True,
     )
     # glob needs wildcards, not printf-style %03d templates

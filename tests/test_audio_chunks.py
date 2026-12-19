@@ -45,6 +45,25 @@ def test_prepare_audio_big_file_splits_into_chunks(tmp_path, monkeypatch):
     assert chunks == sorted(chunks), "chunks must be ordered by time"
 
 
+def test_split_chunks_report_their_own_duration(tmp_path, monkeypatch):
+    """Regression: stream-copied Ogg/Opus segments kept the source timestamps,
+    so ffprobe reported each chunk's *end time* (2s, 4s, 6s...) as its duration.
+    transcribe() sums those durations into offsets, which spread chunk n to
+    SEGMENT_SECONDS * n(n+1)/2 and left growing gaps in long transcripts."""
+    from src.components.transcriber import ffprobe_duration
+
+    wav = tmp_path / "longish.wav"
+    _make_wav(wav, seconds=8)
+    monkeypatch.setattr(tg, "CHUNKS_DIR", str(tmp_path / "chunks"))
+    monkeypatch.setattr(tg, "MAX_UPLOAD_BYTES", 1)
+    monkeypatch.setattr(tg, "SEGMENT_SECONDS", 2)
+
+    chunks = tg.prepare_audio(str(wav))
+    durations = [ffprobe_duration(c) for c in chunks]
+    assert all(d <= 2.5 for d in durations), durations
+    assert sum(durations) == pytest.approx(8, abs=0.5)
+
+
 def test_module_paths_are_project_relative(tmp_path, monkeypatch):
     assert not str(tg.TRANSCRIPT_DIR).startswith("C:")
     assert "data" in str(tg.TRANSCRIPT_DIR)
