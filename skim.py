@@ -6,6 +6,9 @@ Usage:
   python skim.py <src> --no-images --export html,obsidian
   python skim.py share               # publish latest notes -> public URL
   python skim.py chat                # Q&A against the latest notes
+  python skim.py index               # build/refresh search over every lecture
+  python skim.py ask "<question>"    # cited answer from all lectures (no question = prompt loop)
+  python skim.py ask "<q>" --sources # just show the matching moments, no LLM
 """
 import argparse
 import json
@@ -434,6 +437,37 @@ def chat():
         blank()
 
 
+def ask(argv=None):
+    """Search across every indexed lecture; answers cite lecture @ timestamp."""
+    from src.rag import cli as rag
+    from src.rag.answer import format_timestamp
+    argv = list(argv or [])
+    sources_only = "--sources" in argv
+    argv = [a for a in argv if a != "--sources"]
+
+    def one(q):
+        blank()
+        result = with_spinner("search", lambda: rag.run_ask(BASE_DIR, q, say, sources_only))
+        if sources_only:
+            for h in result:
+                c = h.chunk
+                say(f"  {h.score:6.2f}  {c.video_title} @ {format_timestamp(c.start_sec)}", dim=False)
+                say(f"          {c.text[:160]}…")
+        else:
+            for line in rag.format_answer(result).splitlines():
+                print(f"  {line}")
+        blank()
+
+    if argv:
+        one(" ".join(argv)); return
+    say("  ask across all your lectures — empty line exits")
+    while True:
+        q = read_line("  > ")
+        if not q or not q.strip():
+            blank(); return
+        one(q.strip())
+
+
 # ------------------------------------------------------------------ cli
 
 def parse_args(argv):
@@ -512,6 +546,11 @@ def main(argv=None):
         restore_tty(); chat(); return
     if argv and argv[0] == "share":
         restore_tty(); share(argv[1:]); return
+    if argv and argv[0] == "index":
+        from src.rag.cli import run_index
+        blank(); run_index(BASE_DIR, say); blank(); return
+    if argv and argv[0] == "ask":
+        restore_tty(); ask(argv[1:]); return
     restore_tty()
     args, _ = parse_args(argv)
     args = interactive(args)

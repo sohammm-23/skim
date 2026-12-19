@@ -48,7 +48,41 @@ python skim.py "<link>" --export html,pdf,obsidian
 python skim.py "<link>" --no-images   # skip diagrams (faster)
 python skim.py chat                   # ask questions about your notes
 python skim.py share                  # publish latest notes -> public URL
+python skim.py index                  # build search over every lecture you've processed
+python skim.py ask "<question>"       # answer from all lectures, cited to lecture @ timestamp
+python skim.py ask "<q>" --sources    # just the matching moments, no LLM call
 ```
+
+## Search across lectures
+
+`skim ask` answers from every lecture you've processed, and each claim links to the
+moment in the video where it was said. If your lectures don't cover the question, it
+says so instead of guessing.
+
+- **chunks:** about 75 s windows of transcript that never split a sentence and
+  overlap by one segment. Each carries its section title and the captions of slides
+  shown during it.
+- **retrieval:** keyword search (SQLite FTS5) plus local embeddings
+  (`bge-small-en-v1.5` via fastembed), merged with reciprocal rank fusion. A local
+  cross-encoder (`ms-marco-MiniLM-L-6`) rescores the top 8.
+- **refusal:** if the best rerank score is below −6, Skim answers "not found" without
+  calling the LLM.
+- **storage:** one SQLite file (`data/rag/index.sqlite`), updated incrementally so only
+  changed chunks are re-embedded. No server and no API key beyond Groq.
+
+Measured on 40 hand-checked questions over 6 lectures (`python -m evals.run_eval`,
+full report in [`evals/results.md`](evals/results.md)):
+
+| retrieval | R@1 | R@3 | MRR@10 | ms/query |
+|---|---|---|---|---|
+| vector only | 0.900 | 1.000 | 0.942 | 10 |
+| keyword only | 0.850 | 0.950 | 0.902 | 2 |
+| hybrid | 0.950 | 1.000 | 0.975 | 12 |
+| hybrid + rerank | 0.950 | 1.000 | 0.971 | 1,200 |
+
+The rerank step doesn't improve ranking here. It's kept because its scores separate the
+two groups cleanly: the lowest-scoring answerable question got −3.1, and the
+highest-scoring off-topic question got −8.3.
 
 ## Why not just use a SaaS summarizer?
 

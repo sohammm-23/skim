@@ -17,3 +17,5 @@ pillow
 pytesseract
 requests
 pytest
+fastembed>=0.7,<0.8   # local embeddings + reranker for `skim ask` (0.7.x keeps pillow<12)
+numpy
