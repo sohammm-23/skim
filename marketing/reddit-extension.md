@@ -9,7 +9,7 @@ Before posting:
 - Always say you built it.
 - One post per sub, a few days apart. Don't paste the same text everywhere.
 - Install still means "Load unpacked" until Edge and Firefox approve it. Say so up
-  front. People forgive a rough install, but not a surprise.
+  front.
 
 Links:
 - Repo: https://github.com/sohammm-23/skim
@@ -37,7 +37,7 @@ It's free. It uses your own free Gemini or Groq key, so there's no account or
 subscription, and nothing goes to me. It only works on videos that have captions
 (most lectures do, auto captions are fine).
 
-Honest caveat: it isn't in the Chrome store yet, so for now you install the zip from
+It isn't in the Chrome store yet, so for now you install the zip from
 GitHub with "Load unpacked" (3 steps, in the README).
 
 Example of the notes it made from a 31-min lecture: https://sohammm-23.github.io/skim/0Rwb4Xmlcwc.html
@@ -56,7 +56,7 @@ shown in the video, and puts clickable timestamps on everything. There's an "ask
 lecture" box too. You can export as HTML or copy as Markdown (it pastes cleanly into
 Obsidian/Notion).
 
-Runs in your browser with your own free Gemini or Groq key. No account, no server.
+It runs in your browser with your own free Gemini or Groq key, so there's no account and no server.
 
 Repo: https://github.com/sohammm-23/skim
 
@@ -67,13 +67,13 @@ recap → misconceptions, and I'm not sure that's the right shape for everyone.
 
 **Title:** [Open source] Skim: one-click notes + slide capture for YouTube lectures (MV3)
 
-Some build details for people here:
+How it works:
 - MV3. Captions come from the player's own timedtext request (a MAIN-world script
   hooks the `pot` token), with the transcript panel as a fallback.
 - Slides: storyboard sprites → perceptual-hash grouping → full-res frames grabbed by
   seeking the player. It handles mid-roll ads and player stalls.
 - OCR runs locally with tesseract.js (WASM). No remote code; the CDN fallbacks are stripped.
-- LLM calls go straight from the extension to Gemini/Groq with the user's key. No backend.
+- LLM calls go straight from the extension to Gemini/Groq with the user's key, so there's no backend.
 
 Not on the Web Store yet (Edge and Firefox submissions are next). Zip on GitHub:
 https://github.com/sohammm-23/skim
