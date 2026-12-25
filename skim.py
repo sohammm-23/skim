@@ -4,6 +4,7 @@ Usage:
   python skim.py                     # interactive walkthrough
   python skim.py "<yt link|file>"    # straight to it, defaults on
   python skim.py <src> --no-images --export html,obsidian
+  python skim.py open [video-id]     # latest notes in the browser, with an ask box
   python skim.py share               # publish latest notes -> public URL
   python skim.py chat                # Q&A against the latest notes
   python skim.py index               # build/refresh search over every lecture
@@ -344,6 +345,9 @@ def run_job(source, images=True, formats=("html",), out_dir=None):
     preferred = paths.get("pdf") or paths.get("html")
     if preferred:
         say(f"  view: {preferred}")
+    if paths.get("html"):
+        say(f"  ask questions in the notes: python skim.py open "
+            f"{os.path.basename(os.path.normpath(job_dir))}")
     return paths
 
 
@@ -540,8 +544,47 @@ def share(argv=None):
     blank()
 
 
+def open_notes(argv=None):
+    """Serve a lecture's notes on localhost with an "ask the lecture" box."""
+    argv = list(argv or [])
+    from src.export import notes_server as srv
+    from src.export.share import find_latest_html
+    no_browser = "--no-browser" in argv
+    argv = [a for a in argv if a != "--no-browser"]
+    blank()
+    try:
+        html = find_latest_html(job_id=argv[0] if argv else None)
+    except FileNotFoundError as e:
+        say(f"  {e}"); blank(); return
+    vid = os.path.basename(os.path.dirname(os.path.dirname(html)))
+    say(vid, dim=True)
+    try:
+        asker, store = with_spinner("load", lambda: srv.lecture_asker(BASE_DIR, vid))
+    except Exception as e:
+        say(f"  can't answer questions: {e}", dim=True); blank(); return
+    try:
+        server = srv.bind(handler=srv.make_handler(html, asker))
+    except OSError as e:
+        store.close(); say(f"  {e}", dim=True); blank(); return
+    url = f"http://127.0.0.1:{server.server_address[1]}/"
+    stage("open", url)
+    say("  ask from the button at the bottom-left · ctrl-c to stop", dim=True)
+    blank()
+    if not no_browser:
+        _wb.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        blank()
+    finally:
+        server.server_close()
+        store.close()
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "open":
+        restore_tty(); open_notes(argv[1:]); return
     if argv and argv[0] == "chat":
         restore_tty(); chat(); return
     if argv and argv[0] == "share":

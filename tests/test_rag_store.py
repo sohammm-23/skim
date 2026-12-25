@@ -406,3 +406,38 @@ def test_embedder_name_change_forces_full_reembed(tmp_path):
     assert store.get_meta("embedder") == "model-v2"
 
     store.close()
+
+
+# --------------------------------------------------------------------------- #
+# index_video (used by `skim open`)
+# --------------------------------------------------------------------------- #
+def test_index_video_touches_only_that_job(tmp_path):
+    from src.rag.index import index_video
+
+    jobs = tmp_path / "jobs"
+    _write_transcript(jobs / "v1", [_seg(0.0, 10.0, "hello world")])
+    _write_transcript(jobs / "v2", [_seg(0.0, 10.0, "other lecture")])
+    store = Store(str(tmp_path / "store.db"))
+    embedder = FakeEmbedder()
+
+    r = index_video(str(jobs / "v1"), store, embedder)
+    assert r["embedded"] == r["chunks"] > 0
+    assert store.existing_shas("v1") and not store.existing_shas("v2")
+    assert store.get_meta("embedder") == embedder.name
+    assert index_video(str(jobs / "v1"), store, embedder)["embedded"] == 0
+    store.close()
+
+
+def test_index_video_rebuilds_all_on_embedder_change(tmp_path):
+    from src.rag.index import index_video
+
+    jobs = tmp_path / "jobs"
+    _write_transcript(jobs / "v1", [_seg(0.0, 10.0, "hello world")])
+    _write_transcript(jobs / "v2", [_seg(0.0, 10.0, "other lecture")])
+    store = Store(str(tmp_path / "store.db"))
+    index_jobs(str(jobs), store, FakeEmbedder())
+    store.set_meta("embedder", "some-old-model")
+
+    r = index_video(str(jobs / "v1"), store, FakeEmbedder())
+    assert r["videos"] == 2 and r["embedded"] == r["chunks"]
+    store.close()

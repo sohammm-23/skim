@@ -46,6 +46,8 @@ python skim.py                        # interactive
 python skim.py "<youtube link>"       # straight to notes
 python skim.py "<link>" --export html,pdf,obsidian
 python skim.py "<link>" --no-images   # skip diagrams (faster)
+python skim.py open                   # latest notes in your browser, with an "ask the lecture" box
+python skim.py open <video-id>        # a specific lecture's notes
 python skim.py chat                   # ask questions about your notes
 python skim.py share                  # publish latest notes -> public URL
 python skim.py index                  # build search over every lecture you've processed
