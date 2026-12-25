@@ -6,6 +6,41 @@ with the **diagrams actually shown in the video**, highlighted key terms, timest
 links back into the video, and one-click export to **Obsidian, Notion, PDF, or a
 shareable web page**.
 
+## New: Skim as a browser extension
+
+Don't want to install anything on the command line? Open any YouTube lecture, click
+**Skim** under the video, and notes open in a new tab: sections, the slides shown in
+the video, timestamps you can click, and a box to ask the lecture questions.
+
+![Skim button under a YouTube lecture](marketing/extension/youtube-button.png)
+
+| Notes, with an agenda you can click | Slides from the video, explained |
+|---|---|
+| ![notes page](marketing/extension/notes-top.png) | ![slide captured from the video](marketing/extension/notes-diagram.png) |
+
+**Ask the lecture.** Answers cite the moment it was said, and each timestamp jumps there.
+
+![ask box answering with timestamps](marketing/extension/notes-ask.png)
+
+- **Free.** It uses your own free [Gemini](https://aistudio.google.com/apikey) or
+  [Groq](https://console.groq.com/keys) key. No account, no server, no subscription.
+- **Private.** Everything runs in your browser. Only the caption text and slide text go
+  to the AI provider you pick. Nothing goes to me. See the [privacy policy](skim-extension/docs/privacy.md).
+- **Works with** Chrome, Edge, Brave and Arc. A Firefox 140+ build is included but not tested yet.
+
+**Install (Chrome / Edge / Brave):**
+1. Download `skim-chrome-0.1.0.zip` from the [latest release](https://github.com/sohammm-23/skim/releases/latest) and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the unzipped folder.
+3. Open any YouTube lecture and click **Skim**. The first time, it asks for your free key.
+
+Edge Add-ons and Firefox Add-ons listings are on the way. Extension docs and source:
+[`skim-extension/`](skim-extension/README.md).
+
+## The command-line tool
+
+The CLI does more: it handles local video files and lectures without captions (Whisper),
+and exports to Obsidian, Notion and PDF.
+
 ![skim architecture](marketing/architecture.png)
 
 ▶ **[See a real output — notes generated from a 31-minute backend-engineering lecture](https://sohammm-23.github.io/skim/0Rwb4Xmlcwc.html)**
