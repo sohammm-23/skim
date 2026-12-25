@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:28px;background:#f4f1e8;font:15px -apple-system,Helvetica,sans-serif;color:#333}
+.row{display:flex;gap:44px;align-items:flex-end;margin-bottom:34px}
+.opt{display:flex;flex-direction:column;gap:10px;align-items:center;width:250px}
+.sizes{display:flex;gap:16px;align-items:flex-end}
+.bar{background:#dee1e6;border-radius:8px;padding:6px 10px;display:flex;gap:10px;align-items:center}
+.dark{background:#35363a}
+h3{margin:0;font-size:16px}
+</style></head><body>
+<template id="A"><!-- skipping stone -->
+<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#7c5cff"/>
+<path d="M14 92 Q36 40 58 92 Q72 62 86 92 Q94 76 102 92" fill="none" stroke="#ffd97d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="108" cy="58" rx="11" ry="7" fill="#fff" transform="rotate(-18 108 58)"/></svg></template>
+<template id="B"><!-- s with highlighter -->
+<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#7c5cff"/>
+<rect x="22" y="70" width="84" height="26" rx="6" fill="#ffd97d" transform="rotate(-6 64 83)"/>
+<text x="64" y="92" text-anchor="middle" font-family="'Avenir Next', 'SF Pro Rounded', -apple-system, sans-serif" font-weight="800" font-size="104" fill="#fff">s</text></svg></template>
+<template id="C"><!-- skim wordmark, i-dot is a play button -->
+<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#7c5cff"/>
+<text x="64" y="82" text-anchor="middle" font-family="'Avenir Next', -apple-system, sans-serif" font-weight="800" font-size="42" letter-spacing="-0.5" fill="#fff">skım</text>
+<path d="M65 44 L65 56 L76 50 Z" fill="#ffd97d" stroke="#ffd97d" stroke-width="3" stroke-linejoin="round"/></svg></template>
+<template id="D"><!-- page with highlighted lines + play -->
+<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#7c5cff"/>
+<rect x="30" y="20" width="68" height="88" rx="10" fill="#fff"/>
+<path d="M44 36 L44 54 L60 45 Z" fill="#7c5cff" stroke="#7c5cff" stroke-width="4" stroke-linejoin="round"/>
+<rect x="42" y="66" width="44" height="10" rx="5" fill="#ffd97d"/>
+<rect x="42" y="84" width="32" height="8" rx="4" fill="#d9d2ff"/></svg></template>
+<div id="out"></div>
+<script>
+const names={A:"A · skipping stone (to skim)",B:"B · “s” + highlighter",C:"C · skim, i-dot is ▶",D:"D · notes page + ▶"};
+const out=document.getElementById('out');
+for(const k of "ABCD"){
+  const svg=document.getElementById(k).innerHTML;
+  const o=document.createElement('div');o.className='row';
+  o.innerHTML=`<div class="opt"><h3>${names[k]}</h3><div style="width:160px;height:160px">${svg}</div></div>
+   <div class="sizes"><div style="width:48px;height:48px">${svg}</div><div style="width:32px;height:32px">${svg}</div><div style="width:16px;height:16px">${svg}</div></div>
+   <div class="bar"><span>toolbar →</span><div style="width:16px;height:16px">${svg}</div></div>
+   <div class="bar dark"><div style="width:16px;height:16px">${svg}</div></div>`;
+  out.append(o);
+}
+document.querySelectorAll('svg').forEach(s=>{s.setAttribute('width','100%');s.setAttribute('height','100%')});
+</script></body></html>

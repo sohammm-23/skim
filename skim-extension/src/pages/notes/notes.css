@@ -1,0 +1,108 @@
+/* OWNER: viewer agent. Page chrome for notes.html: #status, #toolbar, ask panel.
+   The notes sheet itself is styled by styles.js (SHEET_CSS), which render.js injects
+   and exportHtml inlines — one source, so the page and the saved file never drift. */
+
+:root{--ink:#1c1c1c;--paper:#fdf6df;--accent:#7c5cff;--line:#e4d9b8;--muted:#7a7047;
+--ok:#3f8f3f;--bad:#c2412f;--ui:Georgia,'Iowan Old Style',serif}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{padding:24px 12px 40px}
+[hidden]{display:none!important}
+
+/* ---------------------------------------------------------------- progress panel */
+.status{max-width:640px;margin:28px auto 0;padding:18px 22px 16px;background:#fffdf5;
+border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);
+font-family:var(--ui);color:#3b3424}
+.status-title{font-weight:700;font-size:1.12em;color:#5f4f2f;margin-bottom:.6em;
+overflow-wrap:anywhere}
+.status-steps{list-style:none;margin:0;padding:0}
+.status-steps li{position:relative;padding:6px 0 6px 30px;color:#8a7f5c}
+.status-steps li::before{content:"";position:absolute;left:4px;top:.62em;width:14px;height:14px;
+border-radius:50%;border:2px solid #cbbf98;background:#fff;box-sizing:border-box}
+.status-steps li .step-label{display:inline}
+.status-steps li .step-detail{display:block;font-size:.85em;font-weight:400;color:#9a8f6c}
+.status-steps li .step-detail:empty{display:none}
+.status-steps .step-progress{display:block;width:100%;height:6px;margin-top:5px;
+-webkit-appearance:none;appearance:none;border:0;border-radius:4px;background:#efe6c8;overflow:hidden}
+.status-steps .step-progress::-webkit-progress-bar{background:#efe6c8;border-radius:4px}
+.status-steps .step-progress::-webkit-progress-value{background:var(--accent);border-radius:4px}
+.status-steps .step-progress::-moz-progress-bar{background:var(--accent);border-radius:4px}
+.status-steps li.done,.status-steps li[data-state=done]{color:#3b3424}
+.status-steps li.done::before,.status-steps li[data-state=done]::before{content:"✓";
+background:var(--ok);border-color:var(--ok);color:#fff;font:700 9px/10px sans-serif;text-align:center}
+.status-steps li.active,.status-steps li[data-state=active]{color:var(--ink);font-weight:700}
+.status-steps li.active .step-detail,.status-steps li[data-state=active] .step-detail{font-weight:400;color:#6b6142}
+.status-steps li.active::before,.status-steps li[data-state=active]::before{border-color:var(--accent);
+border-top-color:transparent;animation:skim-spin .9s linear infinite}
+.status-steps li[data-state=skipped]{color:#b3a985}
+.status-steps li[data-state=skipped] .step-label{text-decoration:line-through}
+.status-steps li[data-state=skipped]::before{content:"–";border-color:#d8cfae;color:#b3a985;
+font:700 10px/10px sans-serif;text-align:center}
+.status-steps li[data-state=failed]{color:var(--bad);font-weight:700}
+.status-steps li[data-state=failed]::before{content:"!";background:var(--bad);border-color:var(--bad);
+color:#fff;font:700 10px/10px sans-serif;text-align:center}
+@keyframes skim-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.status-steps li::before{animation:none!important}}
+.status-error{margin:.8em 0 0;padding:8px 12px;border-radius:8px;background:#ffe4e1;
+border-left:4px solid var(--bad);color:#7a2219;white-space:pre-wrap;overflow-wrap:anywhere}
+.status-note{margin:.6em 0 0;color:#5f5538;line-height:1.5}
+.status-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.status-actions:empty{display:none}
+.status-actions button,.status-actions a.button{border:1px solid var(--line);border-radius:12px;
+padding:6px 14px;font:inherit;font-size:.92em;background:#fff;color:#5f4f2f;cursor:pointer;
+text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.status-actions button:first-child,.status-actions a.button:first-child,
+.status-actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.status-actions button:hover,.status-actions a.button:hover{filter:brightness(.96)}
+.status-actions button:disabled{opacity:.55;cursor:default}
+.status-actions :focus-visible,.toolbar :focus-visible,.skim-ask :focus-visible,
+.skim-ask-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------------------------------------------------------------- toolbar */
+.toolbar{position:fixed;right:18px;bottom:16px;z-index:9;display:flex;flex-wrap:wrap;
+justify-content:flex-end;gap:8px;max-width:calc(100vw - 200px);font-family:var(--ui)}
+.toolbar button,.toolbar a,.toolbar .tb{border:0;border-radius:14px;padding:6px 14px;
+font:inherit;font-size:.85em;background:#fff;color:#5f4f2f;cursor:pointer;text-decoration:none;
+box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.toolbar .tb:hover,.toolbar button:hover{background:#f6f0ff;color:#4b33c9}
+.toolbar .tb:disabled{opacity:.55;cursor:default}
+.toolbar .saved,.toolbar .tb-note{align-self:center;color:#6c9b4c;font-size:.78em}
+
+/* ---------------------------------------------------------------- ask panel */
+.skim-ask-btn{position:fixed;left:18px;bottom:16px;z-index:10;border:0;border-radius:14px;
+padding:7px 16px;font:600 .9em var(--ui);background:var(--accent);color:#fff;cursor:pointer;
+box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.skim-ask-btn:hover{background:#6a48f5}
+.skim-ask{position:fixed;left:18px;bottom:58px;z-index:10;width:min(420px,calc(100vw - 36px));
+max-height:70vh;display:flex;flex-direction:column;background:#fffdf5;border:1px solid var(--line);
+border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.22);font-family:var(--ui);color:var(--ink)}
+.skim-ask header{display:flex;align-items:baseline;gap:6px;padding:10px 14px;
+border-bottom:1px dashed var(--line);font-weight:700;color:#5f4f2f}
+.skim-ask header small{font-weight:400;font-size:.8em;color:#8a7f5c;flex:1}
+.skim-ask-close{border:0;background:none;font-size:1.3em;line-height:1;color:#8a7f5c;cursor:pointer;padding:0 2px}
+.skim-ask .log{overflow-y:auto;padding:10px 14px;flex:1;font-size:.93em;line-height:1.45;min-height:3em}
+.skim-ask .hint{color:#8a7f5c;font-style:italic;margin:.2em 0}
+.skim-ask .q{margin:.8em 0 .3em;font-weight:700;color:#5f79ff;overflow-wrap:anywhere}
+.skim-ask .a{white-space:pre-wrap;overflow-wrap:anywhere}
+.skim-ask .a code{font-size:.9em;background:#efe9ff;border-radius:4px;padding:0 4px}
+.skim-ask .a.refused,.skim-ask .a.pending,.skim-ask .a.err{color:#8a7f5c;font-style:italic}
+.skim-ask .a.err{color:#a3372a}
+.skim-ask .cite{display:inline-block;font:600 .72em ui-monospace,Menlo,monospace;color:#fff;
+background:var(--accent);border-radius:8px;padding:0 6px;margin:0 1px;text-decoration:none;vertical-align:1px}
+.skim-ask a.cite:hover{background:#5b3df0}
+.skim-ask .srcs{margin-top:.4em;font-size:.82em;color:#6b6142;white-space:normal}
+.skim-ask .srcs a{color:var(--accent)}
+.skim-ask form{display:flex;gap:8px;padding:10px 14px;border-top:1px dashed var(--line)}
+.skim-ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:7px 10px;
+font:inherit;background:#fff}
+.skim-ask form button{border:0;border-radius:10px;padding:7px 14px;background:var(--accent);
+color:#fff;font:inherit;cursor:pointer}
+.skim-ask form button:disabled,.skim-ask input:disabled{opacity:.55;cursor:wait}
+
+@media (max-width:640px){.toolbar{max-width:calc(100vw - 36px);bottom:60px}}
+
+@media print{
+  html,body{background:#fff}
+  main{padding:0}
+  .status,.toolbar,#toolbar,#status,#ask-root,.skim-ask,.skim-ask-btn{display:none!important}
+}

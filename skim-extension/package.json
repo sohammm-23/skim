@@ -1,0 +1,21 @@
+{
+  "name": "skim-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Skim as a browser extension: YouTube lecture -> notes with the diagrams from the video.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "tesseract.js": "^7.0.0"
+  }
+}
