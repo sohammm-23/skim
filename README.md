@@ -12,15 +12,7 @@ Don't want to install anything on the command line? Open any YouTube lecture, cl
 **Skim** under the video, and notes open in a new tab: sections, the slides shown in
 the video, timestamps you can click, and a box to ask the lecture questions.
 
-![Skim button under a YouTube lecture](marketing/extension/youtube-button.png)
-
-| Notes, with an agenda you can click | Slides from the video, explained |
-|---|---|
-| ![notes page](marketing/extension/notes-top.png) | ![slide captured from the video](marketing/extension/notes-diagram.png) |
-
-**Ask the lecture.** Answers cite the moment it was said, and each timestamp jumps there.
-
-![ask box answering with timestamps](marketing/extension/notes-ask.png)
+![Click Skim on a YouTube lecture, get notes with the slides](marketing/extension/reddit-before-after.png)
 
 - **Free.** It uses your own free [Gemini](https://aistudio.google.com/apikey) or
   [Groq](https://console.groq.com/keys) key. No account, no server, no subscription.
