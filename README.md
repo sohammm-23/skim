@@ -113,18 +113,6 @@ The rerank step doesn't improve ranking here. It's kept because its scores separ
 two groups cleanly: the lowest-scoring answerable question got −3.1, and the
 highest-scoring off-topic question got −8.3.
 
-## Why not just use a SaaS summarizer?
-
-| | **Skim** | Typical YouTube-summary SaaS |
-|---|---|---|
-| Price | free forever | $5–20/mo |
-| Notes quality | structured sections, definitions, Q&A, misconceptions — not a paragraph summary | short summaries |
-| Video diagrams | ✅ extracted from the video, captioned in context | ❌ |
-| Timestamp links | ✅ jump into the exact moment | some |
-| Obsidian / Notion export | ✅ direct, wiki-linked | rarely |
-| Privacy | video never leaves your machine except text-only transcription API | whole pipeline in the cloud |
-| Editable output | ✅ in-browser or in your notes app | locked to their editor |
-
 ## How it works
 
 1. `ffmpeg` compresses & chunks the audio (handles multi-hour lectures)
@@ -135,22 +123,6 @@ highest-scoring off-topic question got −8.3.
 5. One structured `notes.json` renders to HTML / Obsidian / Notion / PDF
 
 A 30-minute lecture processes in about a third of its runtime on a normal Mac.
-
-## FAQ
-
-**Is Skim really free?** Yes — it runs on Groq's free tier and open-source tools.
-A typical 1-hour lecture uses a fraction of the free daily quota.
-
-**Does my video get uploaded anywhere?** No. Only the *transcribed text* goes to the
-Groq API for transcription/summarization. Frames, audio, and notes never leave your machine.
-
-**Can I edit the notes?** The HTML notes are editable in-browser (edits auto-save),
-and Obsidian/Notion exports are native, fully editable documents.
-
-**How good is it for long lectures?** Built for them: audio is compressed and
-auto-chunked, so 1–3 hour lectures work end-to-end.
-
-**Windows support?** Via WSL2 with the same setup script.
 
 ## Develop
 
