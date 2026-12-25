@@ -278,10 +278,11 @@ export function enableEditing(root, storageKey, opts = {}) {
   try {
     const prev = storage && storage.getItem(storageKey);
     if (prev) {
-      const tpl = doc.createElement("template");
-      tpl.innerHTML = prev; // inert: template content never runs scripts or loads
-      sanitizeTree(tpl.content);
-      root.replaceChildren(tpl.content);
+      // parseFromString builds an inert document (no scripts run, no resources load); sanitize before use.
+      const win = doc.defaultView ?? globalThis;
+      const parsed = new win.DOMParser().parseFromString(prev, "text/html");
+      sanitizeTree(parsed.body);
+      root.replaceChildren(...parsed.body.childNodes);
     }
   } catch { /* storage blocked: edit without persistence */ }
   root.setAttribute("contenteditable", "true");
