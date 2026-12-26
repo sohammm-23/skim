@@ -58,7 +58,47 @@ Feedback welcome, especially from anyone who has been through store review.
 
 ---
 
-## Replies to existing threads
+## Recent threads (found 26 Dec 2026, all under a month old)
+
+### r/toolsdeals: "Which AI tool can extract text from YouTube videos?" (2 Dec)
+https://www.reddit.com/r/toolsdeals/comments/1yauzli/
+
+> I had the same problem with tools failing to pull captions, so I built a free Chrome
+> extension for it (I'm the dev). Click "Skim" under the video and it reads the captions
+> straight from the YouTube page, then turns them into study notes with timestamps and
+> the slides from the video. It uses your own free Gemini or Groq key, so there's no
+> paywall. https://github.com/sohammm-23/skim
+
+### r/JEENEETards: "Do you guys make notes when watching one shot or rely on short notes online" (19 Dec)
+https://www.reddit.com/r/JEENEETards/comments/1yox7wr/
+
+> I watch the whole one shot first, then make notes from it. I built a free extension
+> that makes a first draft of notes from the YouTube video, slides included, so I only
+> add what I got wrong in questions (I made it): https://github.com/sohammm-23/skim
+
+### r/youtube: "Clean up transcripts" (14 Dec)
+https://www.reddit.com/r/youtube/comments/1yklswe/
+
+> If what you want is something readable after watching, I made a free extension that
+> turns the transcript into clean notes split into sections, with the timestamps kept
+> as links instead of cluttering the text (I'm the dev): https://github.com/sohammm-23/skim
+> It's a summary, though. If you need the word-for-word script, the other answers here
+> are better.
+
+### r/Neet_india: "Honestly what's problem with oneshot." (25 Dec)
+https://www.reddit.com/r/Neet_india/comments/1ytca88/
+
+Only reply if the thread is still about retention. Lead with the advice, and keep the
+link secondary.
+
+> The retention part is the real issue. A 6-hour one shot is a lot to keep in your head.
+> Splitting it into 1/3 a day like someone said works, and so does having notes with
+> timestamps so you can rewatch just the part you forgot. I made a free extension that
+> does that from the YouTube video if anyone wants it: https://github.com/sohammm-23/skim
+
+---
+
+## Older threads (9-10 months old)
 
 ### r/JEENEETards: "Can someone pls build an app that takes a youtube lecture link, and gives lecture slide notes as one pdf"
 https://www.reddit.com/r/JEENEETards/comments/1y01h3s/
